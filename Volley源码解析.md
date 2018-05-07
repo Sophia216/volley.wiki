@@ -470,6 +470,7 @@ Volley的核心是调度线程，首先终止所有的调度线程，即调用�
 在上述调度线程中，实际处理请求获取到请求的结果的类就是这两个，这两个类同implements了HttpStack接口，这个接口只有一个方法需要实现，performRequest处理请求。
 **HurlStack.java**
 performRequest内由HttpURLConnection处理网络请求，返回response
+    
     @Override
     public HttpResponse performRequest(Request<?> request, Map<String, String> additionalHeaders)
 throws IOException, AuthFailureError {
@@ -565,6 +566,7 @@ performRequest内由HttpClient处理网络请求，返回response
  
 ### （6）ResponseDelivery和ExecutorDelivery
 在调度线程中获取到结果后，当然就需要分发结果返回给上层回调处理，分发器就是ExecutorDelivery，其中ResponseDelivery是ExecutorDelivery需要实现的接口，此接口中只包含请求成功和失败的处理方法。在ExecutorDelivery中使用了线程池的管理，不用每次创建新的线   程，重复使用已有线程即可，节省内存。
+    
     public ExecutorDelivery(final Handler handler) {
     // Make an Executor that just wraps the handler.
     mResponsePoster = new Executor() {
