@@ -577,6 +577,7 @@ performRequest内由HttpClient处理网络请求，返回response
     }
 在主线程的runnable中分发网络请求结果给listener
 将网络请求的结果返回给上层回调；若有附加线程则启动，主要在缓存调度器中使用，若需要刷新请求则在附件线程中重新执行网络请求。
+
     private class ResponseDeliveryRunnable implements Runnable {
     /**
     * 请求
