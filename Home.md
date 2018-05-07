@@ -638,6 +638,7 @@ performRequest内由HttpClient处理网络请求，返回response
 由于调度队列中的请求队列和网络队列都是优先级队列，其中的元素就是Request，故Request实现了Comparable接口，即需要实现compareTo，此方法主要作用是排列请求的优先级：优先级越高越前、优先级相同则根据序号来排、序号越低越前。
 Request中有两个方法需要子类实现。parseNetworkResponse(NetworkResponse response)：将原始的请求结果封装成所需要的数据类型；deliverResponse：将请求结果分发给上层回调处理。
 各子类的实现较为简单，就不做详细说明了。
+    
     @Override
     public int compareTo(Request<T> other) {
     Priority left = this.getPriority();
