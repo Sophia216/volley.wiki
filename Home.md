@@ -155,6 +155,7 @@ Volley的核心是调度线程，首先终止所有的调度线程，即调用�
  
 **NetworkDispatcher.java**
 先看一下网络调度线程；在run中执行while(true)，若网络队列中没有元素则阻塞队列，直到队列有元素加入，取出元素request，通过网络请求，将返回的response加入缓存（若需缓存）且将结果分发给上层回调。
+    
     public void run() {
     Process.setThreadPriority(Process.THREAD_PRIORITY_BACKGROUND);
  
@@ -235,6 +236,7 @@ Volley的核心是调度线程，首先终止所有的调度线程，即调用�
 **CacheDispatcher.java**
 接下来看一下缓存调度线程；在run中执行while(true)，若缓存队列中没有元素则阻塞队列，直到队列有元素加入，取出元素request，通过key取出缓存，若缓存无数据或者已过期则加入网络队列进行网络请求，否则取出缓存封装成response；若缓存不需要更新则直接分发给上层回调，否则再次提交网络请求。
  
+    
     @Override
     public void run() {
     if (DEBUG) VolleyLog.v("start new dispatcher");
@@ -374,7 +376,7 @@ Volley的核心是调度线程，首先终止所有的调度线程，即调用�
     Entry entry = request.getCacheEntry();
     if (entry == null) {
     return new NetworkResponse(HttpStatus.SC_NOT_MODIFIED, null, responseHeaders, true,   SystemClock.elapsedRealtime() - requestStart);
-}
+    }
  
     // A HTTP 304 response does not have all header fields. We
     // have to use the header fields from the cache entry plus
@@ -382,7 +384,7 @@ Volley的核心是调度线程，首先终止所有的调度线程，即调用�
     // http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html#sec10.3.5
     entry.responseHeaders.putAll(responseHeaders);
     return new NetworkResponse(HttpStatus.SC_NOT_MODIFIED, entry.data, entry.responseHeaders, true,     SystemClock.elapsedRealtime() - requestStart);
-}
+    }
  
     // Handle moved resources
     if (statusCode == HttpStatus.SC_MOVED_PERMANENTLY || statusCode == HttpStatus.SC_MOVED_TEMPORARILY) {
