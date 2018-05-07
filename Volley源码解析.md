@@ -340,6 +340,7 @@ Volley的核心是调度线程，首先终止所有的调度线程，即调用�
 有两个队列需要说明一下，mCurrentRequests正在被请求的队列，在调用上述add的时候，需将当前请求加入到此队列，主要作用是取消请求；另一个是mWaitingRequests，作用是避免多次发送相同请求，若当前没有相同请求正在处理，则将当前请求key中加入空队列；当请求结束时，移除mWaitingRequests中的当前请求key中的等待请求，并将当前key中的所有等待请求加入到缓存队列（可见RequestQueue中的finish）。
 ### （4）BasicNetwork.java
 封装HttpStack网络请求，实际由HttpStack实现。
+    
     @Override
     public NetworkResponse performRequest(Request<?> request) throws VolleyError {
     //获取请求开始的时间 debug用的
@@ -468,6 +469,7 @@ Volley的核心是调度线程，首先终止所有的调度线程，即调用�
 
 ### （5）HttpClientStack和HurlStack
 在上述调度线程中，实际处理请求获取到请求的结果的类就是这两个，这两个类同implements了HttpStack接口，这个接口只有一个方法需要实现，performRequest处理请求。
+
 **HurlStack.java**
 performRequest内由HttpURLConnection处理网络请求，返回response
     
@@ -566,6 +568,7 @@ performRequest内由HttpClient处理网络请求，返回response
  
 ### （6）ResponseDelivery和ExecutorDelivery
 在调度线程中获取到结果后，当然就需要分发结果返回给上层回调处理，分发器就是ExecutorDelivery，其中ResponseDelivery是ExecutorDelivery需要实现的接口，此接口中只包含请求成功和失败的处理方法。在ExecutorDelivery中使用了线程池的管理，不用每次创建新的线   程，重复使用已有线程即可，节省内存。
+    
     
     public ExecutorDelivery(final Handler handler) {
     // Make an Executor that just wraps the handler.
